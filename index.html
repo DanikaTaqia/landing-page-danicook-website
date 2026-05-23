@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DaniCook - Temukan Resep Favoritmu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary:#FF8C42;
+--secondary:#FFF8F0;
+--dark:#2D2D2D;
+--white:#FFFFFF;
+--shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+background:var(--secondary);
+color:var(--dark);
+line-height:1.6;
+}
+
+nav{
+position:sticky;
+top:0;
+z-index:1000;
+background:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+box-shadow:0 2px 15px rgba(0,0,0,.06);
+}
+
+.logo{
+font-size:1.8rem;
+font-weight:800;
+color:var(--primary);
+}
+
+nav ul{
+display:flex;
+gap:30px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:var(--dark);
+font-weight:500;
+position:relative;
+transition:.3s;
+}
+
+nav a:hover{
+color:var(--primary);
+}
+
+nav a::after{
+content:"";
+position:absolute;
+left:0;
+bottom:-6px;
+width:0;
+height:3px;
+background:var(--primary);
+border-radius:10px;
+transition:.3s;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+section{
+padding:90px 8%;
+}
+
+#faq{
+padding-top:40px;
+}
+
+#tips{
+padding-top:40px;
+}
+
+.hero{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:60px;
+min-height:70vh;
+padding-top:40px;
+padding-bottom:40px;
+}
+
+.hero-text{flex:1;}
+
+.hero-text h1{
+font-size:4rem;
+font-weight:800;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.hero-text p{
+font-size:1.1rem;
+margin-bottom:30px;
+max-width:600px;
+}
+
+.hero-image{
+flex:1;
+}
+
+.hero-image img{
+width:100%;
+border-radius:30px;
+box-shadow:var(--shadow);
+}
+
+.search-box{
+display:flex;
+background:white;
+border-radius:60px;
+overflow:hidden;
+box-shadow:var(--shadow);
+max-width:550px;
+margin-bottom:25px;
+}
+
+.search-box input{
+flex:1;
+border:none;
+padding:18px 22px;
+outline:none;
+font-size:1rem;
+}
+
+.search-box button{
+border:none;
+background:var(--primary);
+color:white;
+padding:18px 28px;
+font-weight:600;
+cursor:pointer;
+}
+
+.search-box button:hover{
+background:#E67E3C;
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.btn{
+display:inline-block;
+padding:14px 28px;
+background:var(--primary);
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-weight:600;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+margin-top:-30px;
+}
+
+.stat-card{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:var(--shadow);
+}
+
+.stat-card h2{
+color:var(--primary);
+font-size:2rem;
+}
+
+.stat-card p{
+color:black;
+}
+
+.section-header{
+margin-bottom:40px;
+}
+
+.section-header h2{
+font-size:2.3rem;
+font-weight:700;
+}
+
+.section-header p{
+color:#666;
+}
+
+.category-grid,
+.recipe-grid,
+.why-grid{
+display:grid;
+gap:25px;
+}
+
+.category-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.recipe-grid{
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+
+.why-grid{
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+
+.why-card{
+background:black;
+border-radius:20px;
+padding:28px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+font-weight:500;
+transition:.3s;
+color:white;
+}
+
+.why-card:hover{
+transform:translateY(-5px);
+}
+
+.tip{
+background:#FF8C42;
+border-radius:20px;
+box-shadow:var(--shadow);
+color:white;
+}
+
+.card,
+.recipe-card,
+.testimonial,
+.faq-item{
+background:white;
+border-radius:20px;
+box-shadow:var(--shadow);
+}
+
+.card{
+padding:30px;
+text-align:center;
+transition:.3s;
+cursor:pointer;
+background:white;
+border-radius:20px;
+}
+
+.card h3{
+margin-top:10px;
+margin-bottom:10px;
+font-size:1.2rem;
+}
+
+.card p{
+color:#777;
+font-size:.95rem;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+
+.recipe-card{
+overflow:hidden;
+transition:.3s;
+cursor:pointer;
+scroll-margin-top:120px;
+}
+
+.recipe-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.recipe-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.recipe-content{
+padding:20px;
+}
+
+.recipe-meta{
+display:flex;
+gap:15px;
+margin:10px 0;
+font-size:.9rem;
+color:#666;
+}
+
+.recipe-btn{
+display:inline-block;
+margin-top:10px;
+text-decoration:none;
+color:var(--primary);
+font-weight:600;
+}
+
+.why-card,
+.tip,
+.faq-item{
+padding:25px;
+}
+
+.tips{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+.testimonial{
+padding:40px;
+text-align:center;
+}
+
+.faq{
+display:grid;
+gap:15px;
+}
+
+.cta{
+background:linear-gradient(135deg,#FF8C42,#FFB067);
+color:white;
+text-align:center;
+border-radius:0;
+padding:60px 30px;
+}
+
+.cta h2{
+font-size:2.5rem;
+margin-bottom:15px;
+}
+
+footer{
+background:#222;
+color:white;
+padding:50px 8%;
+margin-top: 30px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:30px;
+}
+
+.check{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:24px;
+height:24px;
+background:#FF8C42;
+color:white;
+border-radius:50%;
+font-size:16px;
+font-weight:bold;
+margin-left:auto;
+}
+
+.tips-section{
+background:var(--primary);
+border-radius:30px;
+margin:40px 8%;
+box-shadow:var(--shadow);
+color:white;
+}
+
+.tips-section p{
+color:white;
+}
+
+.tip-card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:var(--shadow);
+transition:.3s;
+}
+
+.tip-card:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.tip-card h3{
+margin-bottom:12px;
+font-size:1.2rem;
+color:var(--primary);
+}
+
+.tip-card p{
+color:#666;
+line-height:1.7;
+}
+
+@media(max-width:900px){
+
+body{
+overflow-x:hidden;
+}
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding-top:180px;
+gap:30px;
+padding-left:5%;
+padding-right:5%;
+}
+
+.hero-text p{
+margin-left:auto;
+margin-right:auto;
+}
+
+.search-box{
+width:100%;
+max-width:100%;
+flex-direction:column;
+border-radius:20px;
+overflow:hidden;
+}
+
+.search-box button{
+width:100%;
+border-radius:0;
+}
+
+.search-box input{
+width:100%;
+text-align:center;
+}
+
+.hero-image img{
+max-width:100%;
+height:auto;
+}
+
+.stats{
+grid-template-columns:1fr;
+}
+
+.footer-grid{
+grid-template-columns:1fr;
+}
+
+nav{
+flex-direction:column;
+gap:15px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+}
+
+nav a{
+font-size:.9rem;
+}
+
+.hero-text h1{
+font-size:2.2rem;
+line-height:1.3;
+}
+
+section{
+padding:70px 5%;
+}
+
+img{
+max-width:100%;
+display:block;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">🍳 DaniCook</div>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#recipes">Resep</a></li>
+<li><a href="#tips">Tips</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#contact">Kontak</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div class="hero-text">
+<h1>Temukan Resep Favoritmu Setiap Hari</h1>
+<p>
+Jelajahi berbagai resep praktis, lezat, dan mudah dipahami untuk pemula maupun pecinta kuliner.
+</p>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Cari resep favoritmu..." onkeypress="handleEnter(event)">
+<button onclick="searchRecipe()">Cari</button>
+</div>
+
+<a href="#recipes" class="btn">Jelajahi Resep</a>
+</div>
+
+<div class="hero-image">
+<img src="image/hero-image.jpg" alt="Food">
+</div>
+</section>
+
+<section id="stats">
+<div class="stats">
+<div class="stat-card">
+<h2>100+</h2>
+<p>Resep Pilihan</p>
+</div>
+<div class="stat-card">
+<h2>500+</h2>
+<p>Pengunjung</p>
+</div>
+<div class="stat-card">
+<h2>4.8/5</h2>
+<p>Rating Pengguna</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="section-header">
+<h2>Kategori Populer</h2>
+<p>Temukan resep berdasarkan kategori favoritmu.</p>
+</div>
+
+<div class="category-grid">
+
+<div class="card">
+<img src="image/pasta.jpg" alt="Pasta">
+<h3>Pasta</h3>
+<p>Berbagai resep pasta lezat dan praktis.</p>
+</div>
+
+<div class="card">
+<img src="image/healthy.jpg" alt="Healthy">
+<h3>Healthy</h3>
+<p>Inspirasi healthy food untuk dietmu.</p>
+</div>
+
+<div class="card">
+<img src="image/nusantara.jpg" alt="Nusantara">
+<h3>Nusantara</h3>
+<p>Masakan khas Indonesia yang kaya rasa.</p>
+</div>
+
+<div class="card">
+<img src="image/dessert.jpg" alt="Dessert">
+<h3>Dessert</h3>
+<p>Hidangan penutup manis untuk semua suasana.</p>
+</div>
+
+</div>
+</section>
+
+<section id="recipes">
+<div class="section-header">
+<h2>Resep Populer</h2>
+<p>Resep yang paling banyak disukai pengunjung.</p>
+</div>
+
+<div class="recipe-grid">
+
+<div class="recipe-card" id="spaghetti">
+<img src="image/spaghetti.jpg" alt="spaghetti Bolognese">
+<div class="recipe-content">
+<h3>Spaghetti Bolognese</h3>
+<div class="recipe-meta">
+<span>⏱ 30 Menit</span>
+<span>⭐ Mudah</span>
+</div>
+<p>Pasta klasik dengan saus daging yang kaya rasa.</p>
+<a href="#" class="recipe-btn">Lihat Resep →</a>
+</div>
+</div>
+
+<div class="recipe-card" id="nasigoreng">
+<img src="image/nasiGoreng.jpg" alt="Nasi Goreng Kampung">
+<div class="recipe-content">
+<h3>Nasi Goreng Kampung</h3>
+<div class="recipe-meta">
+<span>⏱ 20 Menit</span>
+<span>⭐ Mudah</span>
+</div>
+<p>Nasi goreng khas Indonesia yang gurih dan nikmat.</p>
+<a href="#" class="recipe-btn">Lihat Resep →</a>
+</div>
+</div>
+
+<div class="recipe-card" id="teriyaki">
+<img src="image/ayamTeriyaki.jpg" alt="Ayam Teriyaki">
+<div class="recipe-content">
+<h3>Ayam Teriyaki</h3>
+<div class="recipe-meta">
+<span>⏱ 35 Menit</span>
+<span>⭐⭐ Sedang</span>
+</div>
+<p>Perpaduan rasa manis dan gurih yang menggugah selera.</p>
+<a href="#" class="recipe-btn">Lihat Resep →</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="section-header">
+<h2>Mengapa Memilih DaniCook?</h2>
+<p>Didesain untuk memudahkan siapa pun belajar memasak.</p>
+</div>
+
+<div class="why-grid">
+<div class="why-card">
+  Resep mudah dipahami <span class="check">✓</span>
+</div>
+<div class="why-card">
+  Cocok untuk pemula <span class="check">✓</span>
+</div>
+<div class="why-card">
+  Informasi lengkap <span class="check">✓</span>
+  </div>
+<div class="why-card">
+  Mobile Friendly <span class="check">✓</span>
+  </div>
+</div>
+</section>
+
+<section id="tips" class="tips-section">
+<div class="section-header">
+<h2>Tips Memasak</h2>
+<p>Tips sederhana untuk hasil masakan yang lebih baik.</p>
+</div>
+
+<div class="tips">
+
+<div class="tip-card">
+<h3>🥬 Bahan Segar</h3>
+<p>Gunakan bahan segar untuk menghasilkan rasa yang lebih maksimal.</p>
+</div>
+
+<div class="tip-card">
+<h3>🔥 Panaskan Alat</h3>
+<p>Panaskan alat masak terlebih dahulu sebelum digunakan.</p>
+</div>
+
+<div class="tip-card">
+<h3>🧁 Dinginkan Sebelum Dihias</h3>
+<p>Pastikan cake atau dessert sudah dingin agar topping tidak meleleh.</p>
+</div>
+
+<div class="tip-card">
+<h3>🧄 Gunakan Bumbu Segar</h3>
+<p>Bumbu segar membuat aroma dan rasa masakan jauh lebih nikmat.</p>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="section-header">
+<h2>Testimoni Pengguna</h2>
+</div>
+
+<div class="tips">
+<div class="testimonial">
+<h3>⭐⭐⭐⭐⭐</h3>
+<p>"Website ini sangat membantu saya menemukan resep yang mudah dipahami dan dipraktikkan di rumah."</p>
+</div>
+
+<div class="testimonial">
+<h3>⭐⭐⭐⭐⭐</h3>
+<p>"Resepnya mudah dilakukan, hasil masakannya jadi enak dan keluarga saya cocok sama resep-resepnya"</p>
+</div>
+</div>
+
+</section>
+
+<section id="faq">
+<div class="section-header">
+<h2>FAQ</h2>
+<p>Pertanyaan yang sering diajukan pengguna.</p>
+</div>
+
+<div class="faq">
+<div class="faq-item"><strong>Apakah semua resep gratis?</strong><br>Ya, semua resep dapat diakses secara gratis.</div>
+<div class="faq-item"><strong>Apakah cocok untuk pemula?</strong><br>Tentu, sebagian besar resep dirancang untuk pemula.</div>
+<div class="faq-item"><strong>Apakah website bisa dibuka dari HP?</strong><br>Ya, DaniCook sudah responsif untuk berbagai perangkat.</div>
+</div>
+</section>
+
+<section class="cta" id="contact">
+<h2>Mulai Memasak Hari Ini!</h2>
+<p>Temukan inspirasi resep terbaik dan jadikan memasak lebih menyenangkan.</p>
+<br>
+<a href="#" class="btn" style="background:white;color:#FF8C42;">Jelajahi Sekarang</a>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>🍳 DaniCook</h3>
+<p>Website resep makanan yang dirancang untuk membantu pengguna menemukan resep lezat dengan mudah.</p>
+</div>
+
+<div>
+<h3>Kontak</h3>
+<p>Email : danicook@gmail.com</p>
+<p>Instagram : @danicook_recipe</p>
+</div>
+</div>
+
+<br><hr><br>
+<p style="text-align:center;">© 2026 DaniCook. All Rights Reserved.</p>
+</footer>
+
+<script>
+function handleEnter(event){
+if(event.key === "Enter"){
+searchRecipe();
+}
+}
+
+function searchRecipe(){
+
+const input = document
+.getElementById("searchInput")
+.value
+.toLowerCase()
+.trim();
+
+if(
+input.includes("spaghetti") ||
+input.includes("pasta") ||
+input.includes("bolognese")
+){
+document.getElementById("spaghetti")
+.scrollIntoView({behavior:"smooth"});
+}
+
+else if(
+input.includes("nasi") ||
+input.includes("goreng")
+){
+document.getElementById("nasigoreng")
+.scrollIntoView({behavior:"smooth"});
+}
+
+else if(
+input.includes("teriyaki") ||
+input.includes("ayam")
+){
+document.getElementById("teriyaki")
+.scrollIntoView({behavior:"smooth"});
+}
+
+else{
+alert("Resep tidak ditemukan");
+}
+
+}
+</script>
+</body>
+</html>
